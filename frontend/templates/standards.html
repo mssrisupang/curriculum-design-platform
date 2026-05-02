@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Reference Standards - {{ course.code }}{% endblock %}
+{% block page_title %}Reference Standards{% endblock %}
+
+{% block content %}
+<div class="mb-5">
+    <h1>Accreditation Alignment</h1>
+    <p style="color: #64748B;">Mapping course modules to AUN-QA and ABET criteria.</p>
+</div>
+
+<div class="card">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Module</th>
+                    <th style="width: 40%;">Standard Criteria</th>
+                    <th style="width: 30%;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mod in course.modules %}
+                <tr>
+                    <td><strong>{{ mod.title }}</strong></td>
+                    <td>
+                        <select class="form-select">
+                            <option value="">Select criteria...</option>
+                            {% for s in standards %}
+                            <option value="{{ s.id }}">{{ s.body }} - {{ s.criteria }}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                    <td><label><input type="checkbox" checked> Fully Aligned</label></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+        <button class="btn btn-primary">Save Mapping</button>
+    </div>
+</div>
+{% endblock %}

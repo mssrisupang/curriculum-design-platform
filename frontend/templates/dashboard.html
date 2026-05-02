@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Academic Platform{% endblock %}
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<div class="mb-5">
+    <h1>Academic Progress</h1>
+    <p style="color: #64748B;">Monitor active curricula and quality assurance status.</p>
+</div>
+
+<div class="metrics-grid">
+    <div class="metric-card">
+        <div class="metric-label">Active Curricula</div>
+        <div class="metric-value">{{ stats.active }}</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">Approved</div>
+        <div class="metric-value" style="color: var(--status-approved);">{{ stats.approved }}</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">Pending QA Review</div>
+        <div class="metric-value" style="color: var(--status-qa);">{{ stats.qa }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in courses %}
+                <tr>
+                    <td style="font-weight: 700;">{{ c.code }}</td>
+                    <td>{{ c.title }}</td>
+                    <td><span class="badge badge-{{ c.status.lower() }}">{{ c.status }}</span></td>
+                    <td>
+                        <a href="{{ url_for('main.design', id=c.id) }}" class="btn btn-outline" style="padding: 0.4rem 0.8rem;">Open Studio</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

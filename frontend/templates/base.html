@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Academic Curriculum Platform{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <a href="{{ url_for('main.dashboard') }}" class="sidebar-logo">
+                <i class="fas fa-university"></i>
+                <span>Curricula</span>
+            </a>
+            <nav class="nav-links">
+                <div class="nav-item">
+                    <a href="{{ url_for('main.dashboard') }}" class="nav-link {% if active_page == 'dashboard' %}active{% endif %}">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+                {% if course %}
+                <div class="nav-divider" style="height: 1px; background: rgba(255,255,255,0.1); margin: 1.5rem 0 1rem 0;"></div>
+                <div class="nav-label" style="font-size: 0.65rem; color: #94A3B8; text-transform: uppercase; margin-bottom: 0.5rem; padding-left: 1rem;">Course Tools</div>
+                <div class="nav-item">
+                    <a href="{{ url_for('main.design', id=course.id) }}" class="nav-link {% if active_page == 'design' %}active{% endif %}">
+                        <i class="fas fa-pencil-ruler"></i>
+                        <span>Design Studio</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="{{ url_for('main.tracking', id=course.id) }}" class="nav-link {% if active_page == 'tracking' %}active{% endif %}">
+                        <i class="fas fa-history"></i>
+                        <span>Monitor & Track</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="{{ url_for('main.standards', id=course.id) }}" class="nav-link {% if active_page == 'standards' %}active{% endif %}">
+                        <i class="fas fa-award"></i>
+                        <span>Ref. Standards</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="{{ url_for('main.collaborate', id=course.id) }}" class="nav-link {% if active_page == 'collaborate' %}active{% endif %}">
+                        <i class="fas fa-comments"></i>
+                        <span>Brainstorm</span>
+                    </a>
+                </div>
+                {% endif %}
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="top-navbar">
+                <div class="page-title">{% block page_title %}Dashboard{% endblock %}</div>
+                <div class="user-profile">
+                    <div class="user-info" style="text-align: right; margin-right: 12px;">
+                        <div style="font-weight: 600; font-size: 0.875rem;">Dr. Jane Smith</div>
+                        <div style="font-size: 0.75rem; color: #64748B;">Facilitator</div>
+                    </div>
+                    <div class="avatar">JS</div>
+                </div>
+            </header>
+            <section class="content-area">
+                {% block content %}{% endblock %}
+            </section>
+        </main>
+    </div>
+</body>
+</html>

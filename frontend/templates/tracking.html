@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Monitor & Track - {{ course.code }}{% endblock %}
+{% block page_title %}Monitor & Track{% endblock %}
+
+{% block content %}
+<div class="mb-5">
+    <h1>Version Control & QA Audit</h1>
+    <p style="color: #64748B;">Tracking quality assurance history for <strong>{{ course.code }}</strong>.</p>
+</div>
+
+<div class="timeline">
+    {% for log in logs %}
+    <div class="timeline-item">
+        <div class="timeline-marker" style="background-color: {% if log.change_type == 'Major' %}#DC2626{% else %}#16A34A{% endif %};"></div>
+        <div class="timeline-content">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                <div>
+                    <span class="badge" style="background-color: {% if log.change_type == 'Major' %}#FEE2E2{% else %}#DCFCE7{% endif %}; color: {% if log.change_type == 'Major' %}#DC2626{% else %}#16A34A{% endif %}; margin-right: 0.5rem;">{{ log.change_type }} Change</span>
+                    <strong style="color: var(--text-heading);">{{ log.description }}</strong>
+                </div>
+                <span style="font-size: 0.8rem; color: #64748B;">{{ log.timestamp.strftime('%Y-%m-%d') }}</span>
+            </div>
+            <p style="font-size: 0.875rem;">Modified by <strong>{{ log.author }}</strong></p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

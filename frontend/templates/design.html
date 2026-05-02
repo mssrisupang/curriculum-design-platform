@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Design Studio - {{ course.code }}{% endblock %}
+{% block page_title %}Design Studio{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <div>
+            <h1 style="margin-bottom: 0.25rem;">{{ course.title }}</h1>
+            <p style="color: #64748B;">Facilitating structured curriculum development for <strong>{{ course.code }}</strong>.</p>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+            <span class="badge badge-{{ course.status.lower() }}" style="height: fit-content; padding: 0.5rem 1rem;">{{ course.status }}</span>
+        </div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+    <div class="editor-section">
+        <h3 class="mb-3">Course Modules</h3>
+        {% if course.modules %}
+            {% for mod in course.modules %}
+            <div class="card">
+                <h4 style="margin-bottom: 1rem;">{{ loop.index }}. {{ mod.title }}</h4>
+                <div style="background: #F8FAFC; padding: 1rem; border-radius: 6px; border-left: 4px solid var(--primary-accent);">
+                    <p style="font-size: 0.9rem; white-space: pre-line;">{{ mod.syllabus_content }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="card" style="text-align: center; padding: 4rem; opacity: 0.6;">
+                <p>No modules initialized.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="tools-section">
+        <div class="card" style="position: sticky; top: 84px;">
+            <h3 class="mb-4">Add Module</h3>
+            <form action="{{ url_for('main.add_module', id=course.id) }}" method="POST">
+                <div class="form-group">
+                    <label class="form-label">Module Title</label>
+                    <input type="text" name="title" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Syllabus Content</label>
+                    <textarea name="content" class="form-textarea" rows="6" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Append to Curriculum</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
