@@ -1,26 +1,35 @@
 # Academic Curriculum Design Platform
 
-A professional MVP for curriculum management, version tracking, and accreditation mapping.
+A professional MVP for curriculum management, version tracking, and accreditation mapping. 
 
-## Project Structure
-- `backend/`: Contains the Flask application, database models, and routes.
-- `frontend/`: Contains the Jinja2 templates and static assets (CSS, JS).
-- `run.py`: The entry point to start the development server.
-- `Dockerfile`: Production-ready container configuration.
+This project is a high-fidelity starting point for academic idea design, featuring a modular architecture and premium SaaS aesthetics.
 
-## How to Run Locally
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Start the server:
-   ```bash
-   python run.py
-   ```
+## 🌟 Acknowledgments & Credits
+This project was initiated as part of the workshop **"Vibe Coding - Idea to Execution"** organized by **GeeksforGeeks** and **Google**. It represents a modern approach to rapid full-stack development using agentic AI.
 
-## Deployment
-This project is containerized. To deploy using Docker:
+## 🏛️ 5 Core Pillars
+1. **Visualize Progress (Dashboard)**: High-level overview of curriculum status.
+2. **Design Studio**: Modular workspace for syllabus construction.
+3. **Monitor & Track**: Robust version control and QA audit trail.
+4. **Reference Standards**: Mapping to international standards (ABET/AUN-QA).
+5. **Brainstorm & Collaborate**: Team discussion board and feedback system.
+
+## 📂 Project Structure
+- `backend/`: Flask application factory, SQLAlchemy models, and Blueprint routes.
+- `frontend/`: Isolated Jinja2 templates and Vanilla CSS static assets.
+- `run.py`: Entry point for local development.
+- `Dockerfile`: Container configuration for Google Cloud Run.
+
+## 🚀 Deployment Ready
+This project is containerized and optimized for **Google Cloud Run**.
+
+### Local Setup
 ```bash
-docker build -t curriculum-platform .
-docker run -p 5000:5000 curriculum-platform
+pip install -r requirements.txt
+python run.py
+```
+
+### Cloud Deployment
+```bash
+gcloud run deploy --source .
 ```
